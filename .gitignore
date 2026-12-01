@@ -1,0 +1,4 @@
+﻿@echo off
+stages.json
+__pycache__/
+*.pyc
