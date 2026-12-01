@@ -22,16 +22,22 @@ import urllib.error
 import urllib.request
 
 DEFAULT_URL = "http://127.0.0.1:8771/api/report"
+VOCABULARY = ["调查", "归因", "方案待确认", "修复中", "验证中", "候选已发", "待人工验收", "已合入", "阻塞"]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="向会话看板自报当前阶段")
-    parser.add_argument("--stage", default="")
-    parser.add_argument("--note", default="")
+    parser.add_argument("--stage", default="", help="阶段；常用词表见 --list")
+    parser.add_argument("--note", default="", help="一句话说明在等谁、等什么")
     parser.add_argument("--url", default=os.environ.get("SESSION_MONITOR_URL", DEFAULT_URL))
     parser.add_argument("--session-id", default=os.environ.get("DSH_SESSION_ID", ""))
     parser.add_argument("--clear", action="store_true", help="清掉自报阶段")
+    parser.add_argument("--list", action="store_true", help="列出常用阶段词")
     args = parser.parse_args()
+
+    if args.list:
+        print(" / ".join(VOCABULARY))
+        return 0
 
     if not args.session_id:
         print("找不到会话 id：需要在 DSH 会话里运行，或显式传 --session-id", file=sys.stderr)
